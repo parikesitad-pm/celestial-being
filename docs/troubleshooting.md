@@ -24,3 +24,7 @@ nmcli connection up uuid 98464907-3631-42c0-b90e-986bd16c5f4b
 ```
 
 With two Wi-Fi adapters, activate the hotspot on the intended adapter by adding `ifname INTERFACE` to the second command.
+
+## Identify a connected phone
+
+Bridge shows the hostname supplied by the client in its DHCP lease or a recent DHCP acknowledgement matching the hotspot interface, IP and MAC. A hostname may include the phone model. When absent or generic, choose **Rename** to assign a local label to that MAC. Save an empty label to use the DHCP name again. A new private MAC needs its own label.

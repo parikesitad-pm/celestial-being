@@ -43,6 +43,22 @@ stations = read_command("iw", "dev", interface, "station", "dump")
 connected = re.findall(r"^Station ([0-9a-f:]{17})(?:\s|$)", stations or "", re.MULTILINE | re.IGNORECASE)
 verified = stations is not None and (not stations.strip() or bool(connected))
 macs = [mac.lower() for mac in connected] if verified else sorted(clients)
+# Arch may restrict the lease directory while allowing the user to read DHCP events.
+unnamed = {mac for mac in macs if clients.get(mac, {}).get("ip") and not clients[mac]["name"]}
+if unnamed:
+    events = read_command("journalctl", "-b", "-t", "dnsmasq-dhcp", "-n", "128", "-o", "cat", "--no-pager")
+    for line in reversed((events or "").splitlines()):
+        fields = line.split()
+        if len(fields) < 3 or fields[0] != f"DHCPACK({interface})":
+            continue
+        ip, mac = fields[1], fields[2].lower()
+        if mac in unnamed and clients[mac]["ip"] == ip:
+            if len(fields) >= 4 and fields[3] != "*":
+                clients[mac]["name"] = fields[3]
+            unnamed.remove(mac)
+            if not unnamed:
+                break
+
 print(json.dumps({
     "gateway": gateway,
     "uplink": routes[0].get("dev", "") if routes else "",

@@ -1,4 +1,5 @@
 import QtQuick
+import QtCore
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
@@ -31,6 +32,19 @@ ColumnLayout {
     property string uplink: ""
     property bool stationsVerified: false
     property int emptyChecks: 0
+    property string editMac: ""
+    property int namesRevision: 0
+    Settings {
+        id: deviceNames
+        location: StandardPaths.writableLocation(StandardPaths.GenericConfigLocation) + "/dap-shell/tethering-client-names.ini"
+    }
+    function rememberName() {
+        if (!editMac) return
+        deviceNames.setValue(editMac, clientName.text.trim())
+        deviceNames.sync()
+        namesRevision++
+        editMac = ""
+    }
 
     function refresh() {
         if (!page.busy) {
@@ -83,6 +97,7 @@ ColumnLayout {
         else {
             reveal.checked = false
             password.clear()
+            editMac = ""
             editingName = false
             nameField.text = ssid
             message = ""
@@ -389,19 +404,51 @@ ColumnLayout {
         Layout.preferredHeight: Math.min(count, 4) * 38
         clip: true
         model: page.clients
-        delegate: Text {
+        delegate: RowLayout {
+            id: client
             required property var modelData
             width: ListView.view.width
             height: 38
-            textFormat: Text.PlainText
-            text: (modelData.name || modelData.mac) + " · " + (modelData.ip || "IP pending")
-                + (modelData.name ? "\n" + modelData.mac : "")
-            elide: Text.ElideRight
-            verticalAlignment: Text.AlignVCenter
-            color: Theme.text
-            font.family: Theme.font
-            font.pixelSize: 12
+            readonly property string label: {
+                const revision = page.namesRevision
+                return deviceNames.value(modelData.mac, "") || modelData.name || "Unknown device"
+            }
+            Text {
+                Layout.fillWidth: true
+                textFormat: Text.PlainText
+                text: client.label + "\n" + (client.modelData.ip || "IP pending") + " · " + client.modelData.mac
+                elide: Text.ElideRight
+                color: Theme.text
+                font.family: Theme.font
+                font.pixelSize: 12
+            }
+            Button {
+                text: "Rename"
+                Accessible.name: "Rename " + client.label
+                onClicked: {
+                    page.editMac = client.modelData.mac
+                    clientName.text = deviceNames.value(page.editMac, "") || client.modelData.name || ""
+                    clientName.forceActiveFocus()
+                    clientName.selectAll()
+                }
+            }
         }
+    }
+
+    RowLayout {
+        visible: page.active && page.editMac !== ""
+        Layout.fillWidth: true
+        TextField {
+            id: clientName
+            Layout.fillWidth: true
+            placeholderText: "Device name"
+            Accessible.name: "Device name for " + page.editMac
+            maximumLength: 64
+            onAccepted: page.rememberName()
+            Keys.onEscapePressed: page.editMac = ""
+        }
+        Button { text: "Save"; onClicked: page.rememberName() }
+        Button { text: "Cancel"; onClicked: page.editMac = "" }
     }
 
     Text {
