@@ -1,6 +1,6 @@
 # Tethering troubleshooting — By Codex
 
-Open Bridge with Super+C or Super+K. The Tethering tile below Wi-Fi and Bluetooth turns red when NetworkManager reports the hotspot active. Open it to choose the broadcasting adapter, set the SSID and password, or inspect connected devices. With the password field empty, **Show password** reveals the saved credential. Run `mywifi` in fish or zsh to see the QR code on the laptop.
+Open Bridge with Super+C or Super+K. The Tethering tile below Wi-Fi and Bluetooth turns yellow when NetworkManager reports the hotspot active. Open it to choose the broadcasting adapter, set the SSID and password, or inspect connected devices. With the password field empty, **Show password** reveals the saved credential. Run `mywifi` in fish or zsh to see the QR code on the laptop.
 
 For internet sharing, use Ethernet or a second Wi-Fi adapter as the upstream connection. Shared IPv4 uses dnsmasq and a firewall backend supported by NetworkManager. The client list uses iw, and saving settings uses python-dbus. Install missing dependencies as needed.
 

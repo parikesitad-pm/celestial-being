@@ -344,7 +344,7 @@ ColumnLayout {
         background: Rectangle {
             implicitHeight: 40
             radius: 14
-            color: page.active ? Theme.red : Theme.tile
+            color: page.active ? Theme.gold : Theme.tile
             border.color: powerButton.activeFocus ? Theme.accent : Theme.stroke
         }
         onClicked: page.active ? page.stopHotspot() : page.startHotspot()

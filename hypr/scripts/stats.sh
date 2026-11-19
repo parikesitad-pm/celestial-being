@@ -39,8 +39,16 @@ while true; do
     [[ $(cat "$nic/carrier" 2>/dev/null) == 1 ]] && { lan=up; break; }
   done
   if (( i % 3 == 0 )); then
-    line=$(nmcli -t -f ACTIVE,SIGNAL,SSID dev wifi 2>/dev/null | grep '^yes' | head -1)
-    sig=$(cut -d: -f2 <<<"$line"); ssid=$(cut -d: -f3- <<<"$line")
+    ssid=""; sig=0
+    while IFS=: read -r uuid kind dev; do
+      [[ $kind == 802-11-wireless || $kind == wifi ]] || continue
+      mode=$(nmcli -g 802-11-wireless.mode connection show uuid "$uuid" 2>/dev/null)
+      [[ $mode == infrastructure ]] || continue
+      line=$(LC_ALL=C nmcli -t --escape no -f ACTIVE,SIGNAL,SSID dev wifi list ifname "$dev" --rescan no 2>/dev/null | awk '/^yes:/ {print; exit}')
+      [[ -n $line ]] || continue
+      rest=${line#yes:}; sig=${rest%%:*}; ssid=${rest#*:}
+      break
+    done < <(nmcli -t --escape no -f UUID,TYPE,DEVICE connection show --active 2>/dev/null)
   fi
   echo "$cpu|$mem|$temp|$bat|$chg|$igpu|$gpu|$lan|$ssid|${sig:-0}"
   i=$((i+1)); sleep 2

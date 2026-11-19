@@ -16,7 +16,7 @@ Flow {
     Tile {
         width: mainPage.span(6)
         glyph: Theme.g(mainPage.cc.wifiOn ? 0xF0928 : 0xF092D); title: "Wi-Fi"
-        sub: !mainPage.cc.wifiOn ? "Off" : (Ui.ssid !== "" ? Ui.ssid : "Not connected"); on: mainPage.cc.wifiOn
+        sub: !mainPage.cc.wifiOn ? "Off" : (Ui.ssid !== "" ? Ui.ssid : Ui.hotspotActive ? "Sharing hotspot" : "Not connected"); on: mainPage.cc.wifiOn
         chevron: true; onChevronClicked: mainPage.cc.openPage("wifi")
         onClicked: { mainPage.cc.wifiOn = !mainPage.cc.wifiOn; Ui.sh("nmcli radio wifi " + (mainPage.cc.wifiOn ? "on" : "off")) }
     }
@@ -35,7 +35,7 @@ Flow {
         width: mainPage.span(12)
         glyph: Theme.g(0xF0003)
         title: "Tethering"; sub: mainPage.hotspotStatus
-        on: Ui.hotspotActive; onColor: Theme.red
+        on: Ui.hotspotActive; onColor: Theme.gold
         chevron: true
         onClicked: mainPage.cc.openPage("tethering")
         onChevronClicked: mainPage.cc.openPage("tethering")
