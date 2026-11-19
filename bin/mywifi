@@ -1,0 +1,11 @@
+#!/bin/sh
+# Show only the hotspot managed by the notch, even when another Wi-Fi link is active.
+hotspot_uuid=98464907-3631-42c0-b90e-986bd16c5f4b
+profiles=$(nmcli --terse --escape no --fields UUID,DEVICE connection show --active) || exit 1
+device=$(printf '%s\n' "$profiles" | awk -v prefix="$hotspot_uuid:" 'index($0, prefix) == 1 { print substr($0, length(prefix) + 1); exit }')
+
+if [ -z "$device" ]; then
+    echo 'Hotspot mati. Nyalakan dari Bridge → Tethering.' >&2
+    exit 1
+fi
+exec nmcli device wifi show-password ifname "$device"

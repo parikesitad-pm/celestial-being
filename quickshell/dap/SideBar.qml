@@ -250,6 +250,14 @@ PanelWindow {
                 }
                 CcPop {
                     Layout.alignment: Qt.AlignHCenter
+                    visible: Ui.hotspotActive
+                    text: Theme.g(0xF0003) // access-point
+                    color: Theme.accent
+                    watch: Ui.hotspotActive
+                    Accessible.name: "Hotspot active: " + Ui.hotspotName
+                }
+                CcPop {
+                    Layout.alignment: Qt.AlignHCenter
                     visible: Ui.battery >= 0
                     text: Theme.g(Ui.charging ? 0xF0084 : 0xF0079)
                     color: Ui.battery < 20 && !Ui.charging ? Theme.red : Theme.accent

@@ -23,6 +23,7 @@ Pilot callsigns, GN green, anime blue and Trans-Am red, caution tape. No rainbow
 | --- | --- |
 | `hypr/` | `~/.config/hypr/` |
 | `quickshell/` | `~/.config/quickshell/` |
+| `bin/mywifi` | `~/.local/bin/mywifi` for the active hotspot QR code. [Tethering troubleshooting](docs/troubleshooting.md) |
 | `fish/` | `~/.config/fish/` (includes `conf.d/hud.fish`, the Ghostty-only boot and prompt HUD, and `hud/reveal.py`, its one-second rain and decode boot animation; `NOANIM=1` turns it off) |
 | `zsh/.zshrc` | `~/.zshrc` (same aliases as fish, `upgrade`, and the cockpit HUD in Ghostty and kitty) |
 | `fastfetch/` | `~/.config/fastfetch/` |

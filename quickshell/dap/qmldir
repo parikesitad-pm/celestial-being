@@ -31,6 +31,7 @@ DecodeText DecodeText.qml
 DapLogo DapLogo.qml
 CcMainPage CcMainPage.qml
 CcWifiPage CcWifiPage.qml
+TetheringPage TetheringPage.qml
 CcAudioPage CcAudioPage.qml
 Sonar Sonar.qml
 GlitchText GlitchText.qml

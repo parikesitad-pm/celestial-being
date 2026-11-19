@@ -226,6 +226,28 @@ Singleton {
     }
     property int igpu: -1         // Intel clock-based estimate, -1 = none
     property int gpu: -1          // -1 = no readable NVIDIA GPU
+    readonly property string hotspotUuid: "98464907-3631-42c0-b90e-986bd16c5f4b"
+    property bool hotspotAvailable: false
+    property bool hotspotConfigured: false
+    property string hotspotName: ""
+    property string hotspotDevice: ""
+    readonly property bool hotspotActive: hotspotDevice !== ""
+    function refreshHotspot() { hotspotProfiles.running = true }
+    Process {
+        id: hotspotProfiles
+        command: ["env", "LC_ALL=C", "nmcli", "-t", "--escape", "no", "-f", "UUID,ACTIVE,DEVICE,NAME", "connection", "show"]
+        stdout: StdioCollector { id: hotspotList }
+        onExited: code => {
+            const entry = code === 0 && hotspotList.text.split("\n").find(line => line.startsWith(s.hotspotUuid + ":"))
+            const fields = entry ? entry.split(":") : []
+            s.hotspotAvailable = code === 0
+            s.hotspotConfigured = !!entry
+            s.hotspotName = fields.slice(3).join(":")
+            s.hotspotDevice = fields[1] === "yes" ? fields[2] || "" : ""
+        }
+    }
+    Timer { interval: 5000; running: true; repeat: true; triggeredOnStart: true; onTriggered: s.refreshHotspot() }
+
     property string lan: ""       // "up", "down", or "" = no wired interface
     property string ssid: ""
     property int signal: 0

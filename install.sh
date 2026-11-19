@@ -43,6 +43,7 @@ AUR_PKGS=(papirus-folders bibata-cursor-theme-bin)
 LINKS=(
   "hypr:$HOME/.config/hypr"
   "quickshell:$HOME/.config/quickshell"
+  "bin/mywifi:$HOME/.local/bin/mywifi"
   "fish:$HOME/.config/fish"
   "zsh/.zshrc:$HOME/.zshrc"
   "fastfetch:$HOME/.config/fastfetch"

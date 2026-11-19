@@ -138,6 +138,7 @@ hl.bind("ALT + SPACE",    hl.dsp.exec_cmd(script .. "preview.sh"), { non_consumi
 hl.bind(m .. " + RETURN", hl.dsp.exec_cmd(terminal))
 hl.bind(m .. " + B",      hl.dsp.exec_cmd(browser))
 hl.bind(m .. " + C",      hl.dsp.exec_cmd("qs -c dap ipc call shell cc"))
+hl.bind(m .. " + K",      hl.dsp.exec_cmd("qs -c dap ipc call shell cc"))
 hl.bind("CTRL + UP",      hl.dsp.exec_cmd("qs -c dap ipc call shell overview"))  -- Control Center
 hl.bind(m .. " + ALT + C",  hl.dsp.exec_cmd("qs -c dap ipc call shell calendar"))
 hl.bind(m .. " + E",      hl.dsp.exec_cmd(fileManager))

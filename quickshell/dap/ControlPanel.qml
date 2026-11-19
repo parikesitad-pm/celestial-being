@@ -6,8 +6,7 @@ import Quickshell.Hyprland
 import Quickshell.Services.Pipewire
 import Quickshell.Services.Mpris
 // Control center, shown as the island's Bridge sheet: toggles, sliders, power profiles, displays,
-// GN Sense, and the Wi-Fi / audio / display / Bluetooth pages.
-// GN Sense, and the Wi-Fi / audio / display / Bluetooth pages. Shown as the island's Bridge sheet.
+// GN Sense, and the Wi-Fi / audio / display / Bluetooth / tethering pages.
 Item {
     id: win
     property bool shown: false
@@ -30,7 +29,7 @@ Item {
     property string dispSide: "right"     // external monitor relative to the laptop
     property real brightness: 50
     function setBrightnessLater() { briDebounce.restart() }
-    property string page: "main"          // main | wifi | audio | display | bluetooth
+    property string page: "main"
     property var nets: []
     property var sinks: []
     property var sources: []
@@ -126,8 +125,15 @@ Item {
         id: col
         anchors.left: parent.left; anchors.right: parent.right
         spacing: 8
-        CcMainPage { cc: win; visible: win.page === "main"; Layout.fillWidth: true }
+        CcMainPage { cc: win; hotspotStatus: tethering.status; visible: win.page === "main"; Layout.fillWidth: true }
         CcWifiPage { cc: win; visible: win.page === "wifi"; Layout.fillWidth: true }
+        TetheringPage {
+            id: tethering
+            monitoring: win.shown
+            visible: win.page === "tethering"
+            Layout.fillWidth: true
+            onBack: win.goMain()
+        }
         CcAudioPage { cc: win; visible: win.page === "audio"; Layout.fillWidth: true }
         DisplayPage {
             visible: win.page === "display"

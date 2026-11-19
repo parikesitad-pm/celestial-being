@@ -7,6 +7,7 @@ import Quickshell.Bluetooth
 Flow {
     id: mainPage
     required property var cc
+    required property string hotspotStatus
     spacing: 8
     // 12-column grid with 8 px gaps across whatever width the island gives it.
     readonly property real cell: (width - 88) / 12
@@ -29,6 +30,15 @@ Flow {
         interactive: !!adapter
         chevron: !!adapter; onChevronClicked: mainPage.cc.openPage("bluetooth")
         onClicked: adapter.enabled = !adapter.enabled
+    }
+    Tile {
+        width: mainPage.span(12)
+        glyph: Theme.g(0xF0003)
+        title: "Tethering"; sub: mainPage.hotspotStatus
+        on: Ui.hotspotActive; onColor: Theme.red
+        chevron: true
+        onClicked: mainPage.cc.openPage("tethering")
+        onChevronClicked: mainPage.cc.openPage("tethering")
     }
     Tile {
         width: mainPage.span(6)
