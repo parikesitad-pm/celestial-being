@@ -45,3 +45,8 @@ NotchHangar NotchHangar.qml
 PowerSheet PowerSheet.qml
 RegionSelect RegionSelect.qml
 SearchSheet SearchSheet.qml
+PillButton PillButton.qml
+SwitchRow SwitchRow.qml
+FieldBox FieldBox.qml
+HotspotQr HotspotQr.qml
+HotspotClients HotspotClients.qml

@@ -33,7 +33,7 @@ PACMAN_PKGS=(
   # screenshots, recording, clipboard
   grim slurp wf-recorder ffmpeg wl-clipboard cliphist
   # hardware controls
-  brightnessctl power-profiles-daemon networkmanager network-manager-applet bluez bluez-utils blueman
+  brightnessctl power-profiles-daemon networkmanager network-manager-applet qrencode dnsmasq iw python-dbus bluez bluez-utils blueman
   # apps, fonts, glue
   dolphin xdg-utils glib2 ttf-jetbrains-mono-nerd inter-font noto-fonts-emoji
 )

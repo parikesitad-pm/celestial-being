@@ -276,7 +276,7 @@ Singleton {
     SystemClock { id: clk; precision: SystemClock.Seconds; onDateChanged: s.now = clk.date }
 
     function closeAll() { sheet = ""; select = ""; island = false; calendar = false; cc = false; overview = false; shot = false; preview = false }
-    // Island tabs (see Island.tabs): 0 Haro, 1 Mission, 2 Sortie, 3 Orders, 4 Comms, 5 Veda, 6 Hangar.
+    // Island tabs (see Island.tabs): 0 Haro, 1 Mission, 2 Sortie, 3 Orders, 4 Comms, 5 Veda, 6 Hangar, 7 Bridge (opens the "bridge" sheet).
     // Sheets shown in the island instead of the tabs: "bridge" (control center), "launch" (session),
     // "sense" (gn-sense), "search" (Super+Space app search).
     property string sheet: ""
@@ -298,6 +298,7 @@ Singleton {
         island = true
     }
     function openIsland(tab) {
+        if (tab === 7) { openSheet("bridge"); return }   // the Bridge tab is a sheet
         if (island && islandTab === tab) { island = false; return }
         closeAll()
         islandTab = tab

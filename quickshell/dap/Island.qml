@@ -29,7 +29,10 @@ PanelWindow {
     // Volume uses a slimmer toast, so a frequent key press costs a small, quick shape change.
     readonly property bool volToast: !!Ui.toast && Ui.toast.kind === "volume"
     readonly property bool narrow: !!screen && screen.width < 1300
-    readonly property var tabs: ["Haro", "Mission", "Sortie", "Orders", "Comms", "Veda", "Hangar"]
+    readonly property var tabs: ["Haro", "Mission", "Sortie", "Orders", "Comms", "Veda", "Hangar", "Bridge"]
+    // The last tab opens the Bridge sheet, so the control center sits next to the other tabs.
+    readonly property int bridgeTab: tabs.length - 1
+    readonly property bool tabsShown: Ui.sheet === "" || Ui.sheet === "bridge"
     readonly property int tab: Ui.islandTab
     property int lastTab: 0
     // Every tab enters the same way: a short slide from the side it came from, plus a fade.
@@ -64,7 +67,7 @@ PanelWindow {
     readonly property real sheetChrome: 32 + header.implicitHeight + 10 + 4
     readonly property real openHeight: Ui.sheet === "search" ? 32 + searchSheet.implicitHeight
         : Ui.sheet === "launch" ? sheetChrome + powerSheet.implicitHeight
-        : Ui.sheet === "bridge" ? Math.min(sheetChrome + control.implicitHeight, (screen ? screen.height : 1080) - 60)
+        : Ui.sheet === "bridge" ? Math.min(sheetChrome + 26 + 10 + control.implicitHeight, (screen ? screen.height : 1080) - 60)
         : Ui.sheet === "sense" && senseCard.item ? Math.min(sheetChrome + senseCard.item.implicitHeight, (screen ? screen.height : 1080) - 60)
         : tab === 6 ? 470 : 388
 
@@ -174,7 +177,7 @@ PanelWindow {
                 }
 
                 RowLayout {
-                    visible: Ui.sheet === ""
+                    visible: win.tabsShown
                     Layout.fillWidth: true
                     spacing: 8
                     Item {
@@ -182,7 +185,8 @@ PanelWindow {
                         implicitHeight: 26
                         // One highlight shared by every tab: it springs to the tab you pick.
                         Rectangle {
-                            readonly property Item target: tabRepeater.count > win.tab ? tabRepeater.itemAt(win.tab) : null
+                            readonly property int at: Ui.sheet === "bridge" ? win.bridgeTab : win.tab
+                            readonly property Item target: tabRepeater.count > at ? tabRepeater.itemAt(at) : null
                             x: target ? target.x : 0
                             width: target ? target.width : 0
                             height: 26; radius: 13
@@ -199,7 +203,7 @@ PanelWindow {
                                 delegate: Rectangle {
                                     required property string modelData
                                     required property int index
-                                    readonly property bool current: win.tab === index
+                                    readonly property bool current: Ui.sheet === "bridge" ? index === win.bridgeTab : win.tab === index
                                     width: tabText.implicitWidth + 22; height: 26; radius: 13
                                     color: !current && tabArea.containsMouse ? Theme.tile : "transparent"
                                     Behavior on color { ColorAnimation { duration: 120 } }
@@ -216,7 +220,11 @@ PanelWindow {
                                         anchors.fill: parent
                                         hoverEnabled: true
                                         cursorShape: Qt.PointingHandCursor
-                                        onClicked: Ui.islandTab = index
+                                        onClicked: {
+                                            if (index === win.bridgeTab) { Ui.sheet = "bridge"; return }
+                                            Ui.sheet = ""
+                                            Ui.islandTab = index
+                                        }
                                     }
                                 }
                             }
